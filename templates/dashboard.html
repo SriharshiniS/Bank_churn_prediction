@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h1>📊 Churn Analytics Dashboard</h1>
+
+<canvas id="chart"></canvas>
+
+<script>
+fetch("/stats")
+.then(res => res.json())
+.then(data => {
+
+    new Chart(document.getElementById("chart"), {
+        type: "pie",
+        data: {
+            labels: ["Safe", "Churn"],
+            datasets: [{
+                data: [data.safe, data.churn]
+            }]
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
